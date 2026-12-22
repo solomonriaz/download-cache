@@ -1,0 +1,43 @@
+{
+ "together": {
+  "alone": {
+   "MB sent": 159.0,
+   "seconds": 0.61,
+   "failed": 0
+  },
+  "blobcache": {
+   "MB sent": 20.0,
+   "seconds": 0.61,
+   "failed": 0
+  }
+ },
+ "killed": {
+  "MB sent, continuing": [
+   50.1,
+   50.1,
+   50.1
+  ],
+  "MB sent, from the start": [
+   175.9,
+   166.9,
+   180.2
+  ]
+ },
+ "space": {
+  "symlink": {
+   "MB": 38.0,
+   "MB freed by keeping the last": 18.0
+  },
+  "copy": {
+   "MB": 238.0,
+   "MB freed by keeping the last": 198.0
+  },
+  "versions": 10,
+  "MB of all versions": 200.0
+ },
+ "speed": {
+  "MB per second, first download": 784,
+  "cached fetches per second, by branch": 2170,
+  "cached fetches per second, by commit": 25112
+ }
+}
