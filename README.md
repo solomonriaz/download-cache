@@ -1,6 +1,6 @@
-# blobcache
+# download-cache
 
-[![tests](https://github.com/solomonriaz/blobcache/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/blobcache/actions/workflows/tests.yml)
+[![tests](https://github.com/solomonriaz/download-cache/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/download-cache/actions/workflows/tests.yml)
 
 A download cache that stores each file once, and stays whole when programs share it or stop halfway. When eight programs want the same 20 MB at the same moment, the server sends 20.0 MB, and not 159.0 MB. When five programs in a row are killed during a 50 MB download and a sixth one finishes it, the server sends 50.1 MB in all. Starting from the beginning each time costs 166.9 to 180.2 MB.
 
@@ -99,8 +99,8 @@ The cache without locks downloads into a part of its own in each program and ren
 ## Run it
 
 ```
-git clone https://github.com/solomonriaz/blobcache
-cd blobcache
+git clone https://github.com/solomonriaz/download-cache
+cd download-cache
 pip install -e ".[dev]"
 pytest
 python benchmark.py
