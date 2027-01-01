@@ -1,3 +1,4 @@
+import fcntl
 import hashlib
 import json
 import os
@@ -11,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from blobcache import Cache, Server, _sha256, publish
+from blobcache import Cache, Server, _lock, _sha256, publish
 
 HERE = Path(__file__).parent
 FETCH = "import sys; sys.path.insert(0, sys.argv[3]); from blobcache import Cache; Cache(sys.argv[1], sys.argv[2]).snapshot('team/data')"  # fmt: skip
@@ -200,9 +201,9 @@ def test_prune_while_others_fetch(tmp_path, server):
     def fetch(i):
         while time.time() < stop:
             snap = cache.snapshot("team/data", versions[i % 4])
-            for p in snap.rglob("*"):
-                if p.is_symlink() and not p.exists() and p.parent.exists():
-                    problems.append(p)
+            # `prune` may delete the version after this, so it has to wait while we look.
+            with _lock(cache.folder / ".lock", fcntl.LOCK_SH):
+                problems.extend(p for p in snap.rglob("*") if p.is_symlink() and not p.exists())
             rounds.append(i)
 
     def prune():

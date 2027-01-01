@@ -147,7 +147,8 @@ class Cache:
         for path, meta in files.items():
             self._get(repo, commit, path, meta)
         folder = self.folder / _repo_folder(repo) / "snapshots" / commit
-        folder.mkdir(parents=True, exist_ok=True)
+        with _lock(self.folder / ".lock", fcntl.LOCK_SH):  # `prune` cannot delete the folder now
+            folder.mkdir(parents=True, exist_ok=True)
         return folder
 
     def resolve(self, repo: str, revision: str = "main") -> tuple[str, dict[str, dict[str, Any]]]:
